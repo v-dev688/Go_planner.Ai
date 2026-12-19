@@ -2,7 +2,7 @@
 Multi-agent AI travel planner built with LangGraph, Groq, FastAPI, and PostgreSQL. Integrates AviationStack for flights and Tavily for live web search in a SaaS-style architecture ready for Render deployment.
 
  
-![TripMate AI Architecture](assets/architecture.png)
+![TripMate AI Architecture](Gemini_Generated_Image_78c89f3c1dc71050.png)
 
 An open-source AI travel planner that turns a natural-language trip request into a practical travel plan with flight suggestions, hotel ideas, and a day-by-day itinerary. The project uses a multi-agent workflow built with **LangGraph**, **LangChain**, **Groq**, **PostgreSQL**, and **FastAPI**.
 
