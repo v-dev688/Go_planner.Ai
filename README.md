@@ -1,6 +1,4 @@
-<p align="center">
-  <img src="assets/goplanr-logo.png" alt="Go Planner Logo" width="140" />
-</p>
+![Go Planner Logo](assets/goplanr-logo.png)
 
 # ✈️ go-planner-agents
 Multi-agent AI travel planner built with LangGraph, Groq, FastAPI, and PostgreSQL. Integrates AviationStack for flights and Tavily for live web search in a SaaS-style architecture ready for Render deployment.
