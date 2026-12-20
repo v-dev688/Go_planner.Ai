@@ -1,14 +1,17 @@
-# ✈️ tripmate-agents
+<p align="center">
+  <img src="assets/goplanr-logo.png" alt="Go Planner Logo" width="140" />
+</p>
+
+# ✈️ go-planner-agents
 Multi-agent AI travel planner built with LangGraph, Groq, FastAPI, and PostgreSQL. Integrates AviationStack for flights and Tavily for live web search in a SaaS-style architecture ready for Render deployment.
 
- 
-![TripMate AI Architecture](Gemini_Generated_Image_78c89f3c1dc71050.png)
+![Go Planner Architecture](Gemini_Generated_Image_78c89f3c1dc71050.png)
 
 An open-source AI travel planner that turns a natural-language trip request into a practical travel plan with flight suggestions, hotel ideas, and a day-by-day itinerary. The project uses a multi-agent workflow built with **LangGraph**, **LangChain**, **Groq**, **PostgreSQL**, and **FastAPI**.
 
 ## Why This Project?
 
-Planning a trip usually means jumping between multiple websites, tools, and spreadsheets. TripMate AI brings that flow into one experience by coordinating specialized agents through a stateful LangGraph workflow:
+Planning a trip usually means jumping between multiple websites, tools, and spreadsheets. Go Planner brings that flow into one experience by coordinating specialized agents through a stateful LangGraph workflow:
 
 - **Flight-search agent** — gathers flight routes, schedules, and status context
 - **Hotel-research agent** — finds accommodation ideas and neighborhood options
@@ -41,10 +44,11 @@ Planning a trip usually means jumping between multiple websites, tools, and spre
 ```text
 .
 ├── assets/
-│   └── architecture.png  # Architecture diagram banner
-├── app.py                # FastAPI app entry point
-├── backend.py            # LangGraph travel workflow
-├── requirements.txt      # Python dependencies
-├── static/               # Static frontend assets
-├── templates/            # HTML templates
-└── tools/                # Flight and web search integrations
+│   ├── architecture.png    # Architecture diagram banner
+│   └── goplanr-logo.png    # Go Planner logo
+├── app.py                  # FastAPI app entry point
+├── backend.py              # LangGraph travel workflow
+├── requirements.txt        # Python dependencies
+├── static/                 # Static frontend assets
+├── templates/              # HTML templates
+└── tools/                  # Flight and web search integrations
