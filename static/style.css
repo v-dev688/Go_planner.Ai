@@ -1,3 +1,15 @@
+:root {
+    --bg-dusk: #D9C3B0;
+    --bg-dusk-deep: #C7AE9A;
+    --surface-card: #2A2422;
+    --surface-input: #1E1918;
+    --ink-light: #F5ECE3;
+    --ink-muted: #C7B9AC;
+    --border-warm: rgba(242, 169, 34, 0.24);
+    --amber-muted: #DDA033;
+    --amber-hover: #C48922;
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -7,8 +19,8 @@
 body {
     font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     min-height: 100vh;
-    background: #07111f;
-    color: #ffffff;
+    background: var(--bg-dusk);
+    color: #1F1916;
     overflow-x: hidden;
 }
 
@@ -16,23 +28,35 @@ body {
     position: fixed;
     inset: 0;
     z-index: -1;
+    pointer-events: none;
     background:
-        radial-gradient(circle at top left, rgba(56, 189, 248, 0.18), transparent 32%),
-        radial-gradient(circle at top right, rgba(168, 85, 247, 0.18), transparent 28%),
-        linear-gradient(135deg, #07111f 0%, #0f172a 45%, #111827 100%);
+        radial-gradient(circle at top left, rgba(19, 43, 71, 0.22), transparent 42%),
+        radial-gradient(circle at top right, rgba(140, 88, 52, 0.22), transparent 40%),
+        linear-gradient(155deg, #E2CEBC 0%, var(--bg-dusk) 55%, var(--bg-dusk-deep) 100%);
+}
+
+/* Subtle 2D landmark silhouettes: Colosseum, Statue of Liberty, India Gate, Pyramids, Tiger */
+.landmark-layer {
+    position: absolute;
+    inset: 0;
+    opacity: 0.12;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 100% 100%;
+    background-image: url("/static/assets/landmarks-bg.png");
 }
 
 .gradient-circle {
     position: absolute;
     border-radius: 999px;
     filter: blur(60px);
-    opacity: 0.45;
+    opacity: 0.14;
 }
 
 .circle-1 {
     width: 300px;
     height: 300px;
-    background: #2563eb;
+    background: #8C5834;
     top: 8%;
     left: 5%;
 }
@@ -40,7 +64,7 @@ body {
 .circle-2 {
     width: 260px;
     height: 260px;
-    background: #9333ea;
+    background: #132B47;
     top: 20%;
     right: 8%;
 }
@@ -48,7 +72,7 @@ body {
 .circle-3 {
     width: 220px;
     height: 220px;
-    background: #14b8a6;
+    background: #DDA033;
     bottom: 8%;
     left: 35%;
 }
@@ -67,15 +91,28 @@ body {
 .badge {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    padding: 10px 18px;
-    border: 1px solid rgba(148, 163, 184, 0.35);
+    gap: 10px;
+    padding: 8px 18px;
+    border: 1px solid var(--border-warm);
     border-radius: 999px;
-    background: rgba(15, 23, 42, 0.72);
+    background: rgba(34, 29, 27, 0.88);
     backdrop-filter: blur(16px);
-    color: #c4b5fd;
+    color: #F3D59B;
     font-weight: 600;
     margin-bottom: 20px;
+}
+
+.brand-logo {
+    width: 32px;
+    height: 32px;
+    max-width: 32px;
+    max-height: 32px;
+    flex: 0 0 32px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #FAF4E8;
+    padding: 2px;
+    display: block;
 }
 
 .hero-section h1 {
@@ -83,24 +120,27 @@ body {
     line-height: 1;
     letter-spacing: -0.06em;
     margin-bottom: 18px;
-    background: linear-gradient(135deg, #ffffff, #93c5fd, #c084fc);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    background: none;
+    -webkit-background-clip: initial;
+    background-clip: initial;
+    -webkit-text-fill-color: #000000;
+    color: #000000;
 }
 
 .hero-section p {
     max-width: 760px;
     margin: 0 auto;
-    color: #cbd5e1;
+    color: #000000;
     font-size: 1.1rem;
     line-height: 1.7;
 }
 
 .planner-card,
 .result-section {
-    background: rgba(15, 23, 42, 0.76);
-    border: 1px solid rgba(148, 163, 184, 0.26);
-    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
+    background: rgba(42, 36, 34, 0.92);
+    color: var(--ink-light);
+    border: 1px solid var(--border-warm);
+    box-shadow: 0 20px 55px rgba(24, 18, 15, 0.22);
     backdrop-filter: blur(20px);
     border-radius: 28px;
 }
@@ -126,7 +166,7 @@ body {
 
 .card-header p,
 .result-header p {
-    color: #94a3b8;
+    color: var(--ink-muted);
     line-height: 1.5;
 }
 
@@ -134,9 +174,9 @@ body {
     display: flex;
     align-items: center;
     gap: 8px;
-    background: rgba(34, 197, 94, 0.12);
+    background: rgba(34, 197, 94, 0.14);
     color: #86efac;
-    border: 1px solid rgba(34, 197, 94, 0.25);
+    border: 1px solid rgba(34, 197, 94, 0.3);
     padding: 8px 13px;
     border-radius: 999px;
     font-weight: 700;
@@ -163,10 +203,10 @@ textarea {
     width: 100%;
     min-height: 150px;
     resize: vertical;
-    border: 1px solid rgba(148, 163, 184, 0.24);
+    border: 1px solid rgba(245, 236, 227, 0.16);
     border-radius: 22px;
-    background: rgba(2, 6, 23, 0.64);
-    color: #ffffff;
+    background: var(--surface-input);
+    color: var(--ink-light);
     padding: 20px;
     font-size: 1rem;
     line-height: 1.6;
@@ -175,12 +215,12 @@ textarea {
 }
 
 textarea:focus {
-    border-color: rgba(96, 165, 250, 0.85);
-    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.18);
+    border-color: rgba(221, 160, 51, 0.85);
+    box-shadow: 0 0 0 4px rgba(221, 160, 51, 0.18);
 }
 
 textarea::placeholder {
-    color: #64748b;
+    color: #9A8C80;
 }
 
 #sendBtn {
@@ -188,18 +228,18 @@ textarea::placeholder {
     border: none;
     border-radius: 22px;
     padding: 0 24px;
-    background: linear-gradient(135deg, #2563eb, #7c3aed);
-    color: #ffffff;
+    background: linear-gradient(135deg, var(--amber-muted), #B8731E);
+    color: #161210;
     font-weight: 800;
     font-size: 1rem;
     cursor: pointer;
-    box-shadow: 0 18px 38px rgba(37, 99, 235, 0.35);
+    box-shadow: 0 12px 28px rgba(24, 18, 15, 0.28);
     transition: 0.25s ease;
 }
 
 #sendBtn:hover {
     transform: translateY(-2px);
-    box-shadow: 0 22px 50px rgba(124, 58, 237, 0.4);
+    background: linear-gradient(135deg, var(--amber-hover), #9E5F15);
 }
 
 #sendBtn:disabled {
@@ -209,25 +249,47 @@ textarea::placeholder {
 }
 
 .quick-prompts {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
     margin-top: 18px;
 }
 
-.quick-prompts button {
-    border: 1px solid rgba(148, 163, 184, 0.25);
-    background: rgba(30, 41, 59, 0.7);
-    color: #dbeafe;
-    border-radius: 999px;
+.quick-prompts button.prompt-art-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
     padding: 10px 14px;
+    border-radius: 16px;
+    border: 1px solid var(--border-warm);
+    background: rgba(245, 236, 227, 0.07);
+    color: var(--ink-light);
+    font-weight: 600;
+    text-align: left;
     cursor: pointer;
-    transition: 0.2s ease;
+    transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
 }
 
-.quick-prompts button:hover {
-    background: rgba(59, 130, 246, 0.2);
-    border-color: rgba(96, 165, 250, 0.5);
+.quick-prompts button.prompt-art-btn:hover {
+    transform: translateY(-2px);
+    border-color: rgba(221, 160, 51, 0.65);
+    background: rgba(221, 160, 51, 0.14);
+}
+
+.prompt-art {
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+    border-radius: 10px;
+    background: rgba(19, 43, 71, 0.65);
+    border: 1px solid rgba(245, 236, 227, 0.14);
+    display: grid;
+    place-items: center;
+}
+
+.prompt-art svg {
+    width: 24px;
+    height: 24px;
 }
 
 .result-section {
@@ -252,13 +314,13 @@ textarea::placeholder {
 }
 
 .copy-btn {
-    border: 1px solid rgba(148, 163, 184, 0.3);
-    background: rgba(15, 23, 42, 0.9);
-    color: #ffffff;
+    border: 1px solid rgba(245, 236, 227, 0.24);
+    background: rgba(30, 25, 24, 0.9);
+    color: var(--ink-light);
 }
 
 .copy-btn:hover {
-    background: rgba(59, 130, 246, 0.22);
+    background: rgba(221, 160, 51, 0.2);
 }
 
 .download-btn {
@@ -273,8 +335,8 @@ textarea::placeholder {
 }
 
 .pdf-content {
-    background: #ffffff;
-    color: #111827;
+    background: #FAF6F0;
+    color: #1F1916;
     border-radius: 22px;
     padding: 28px;
 }
@@ -287,7 +349,7 @@ textarea::placeholder {
 }
 
 .result-box {
-    background: #ffffff;
+    background: transparent;
     color: #1f2937;
     border: none;
     padding: 0;
@@ -394,8 +456,8 @@ textarea::placeholder {
     display: inline-block;
     width: 18px;
     height: 18px;
-    border: 3px solid rgba(255,255,255,0.35);
-    border-top-color: #ffffff;
+    border: 3px solid rgba(22, 18, 16, 0.28);
+    border-top-color: #161210;
     border-radius: 50%;
     animation: spin 0.85s linear infinite;
 }
@@ -406,7 +468,7 @@ textarea::placeholder {
 
 footer {
     text-align: center;
-    color: #64748b;
+    color: #4A3E36;
     padding: 30px 16px 40px;
     font-size: 0.92rem;
 }

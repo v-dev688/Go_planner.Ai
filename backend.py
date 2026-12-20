@@ -4,6 +4,9 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
+os.environ["LANGCHAIN_TRACING_V2"] = "false"
+os.environ["LANGSMITH_TRACING"] = "false"
+
 os.environ["SSL_CERT_FILE"] = certifi.where()
 os.environ["REQUESTS_CA_BUNDLE"] = certifi.where()
 
@@ -50,11 +53,12 @@ if not GROQ_API_KEY:
 # =========================
 # LLM
 # =========================
-
-llm = ChatGroq(
-    model="llama-3.3-70b-versatile",
-    api_key=GROQ_API_KEY
-)
+model_name = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
+llm = ChatGroq(model=model_name)
+# llm = ChatGroq(
+#     model="llama-3.3-70b-versatile",
+#     api_key=GROQ_API_KEY
+# )
 
 
 # =========================

@@ -5,24 +5,32 @@
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>TripMate AI</title>
+    <title>GO PLANNER</title>
 
-    <link rel="stylesheet" href="/static/style.css">
+    <link rel="icon" type="image/png" href="/static/assets/goplanr-logo.png">
+
+    <link rel="stylesheet" href="/static/style.css?v=7">
 </head>
 
 <body>
 
-    <div class="page-bg">
+    <div class="page-bg" aria-hidden="true">
         <div class="gradient-circle circle-1"></div>
         <div class="gradient-circle circle-2"></div>
         <div class="gradient-circle circle-3"></div>
+        <div class="landmark-layer"></div>
     </div>
 
     <main class="app-container">
 
         <section class="hero-section">
             <div class="badge">
-                ✈️ TripMate AI — A Multi-Agent Travel Planner with LangGraph
+                <img
+                    src="/static/assets/goplanr-logo.png"
+                    alt="GO PLANNER logo"
+                    class="brand-logo"
+                >
+                <span>GO PLANNER — A Multi-Agent Travel Planner with LangGraph</span>
             </div>
 
             <h1>
@@ -56,27 +64,54 @@
                     placeholder="Plan a complete 7 days Japan trip including flights, hotels and sightseeing under 2 lakhs..."
                 ></textarea>
 
-                <button id="sendBtn" onclick="sendMessage()">
+                <button id="sendBtn" type="button" onclick="sendMessage()">
                     <span id="btnText">Generate Plan</span>
                     <span id="btnLoader" class="loader hidden"></span>
                 </button>
             </div>
 
-            <div class="quick-prompts">
-                <button onclick="setPrompt('Plan a complete 7 days Japan trip from Bangladesh including flights, hotels and sightseeing under 2 lakhs.')">
-                    Japan Trip
+            <div class="quick-prompts" role="group" aria-label="Example prompts">
+                <button type="button" class="prompt-art-btn" onclick="setPrompt('Plan a complete 7 days Japan trip from Bangladesh including flights, hotels and sightseeing under 2 lakhs.')">
+                    <span class="prompt-art" aria-hidden="true">
+                        <svg viewBox="0 0 36 36" fill="none">
+                            <circle cx="24" cy="12" r="6" fill="#DDA033" opacity="0.45"/>
+                            <path d="M5 29L15 15l6 8 4-5 6 11H5z" fill="#132B47" opacity="0.22"/>
+                            <path d="M9 12h14M11 12v14M21 12v14M7 16h18" stroke="#DDA033" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </span>
+                    <span>Japan Trip</span>
                 </button>
 
-                <button onclick="setPrompt('Plan a 5 days Dubai trip from Dhaka with flights, hotels and sightseeing.')">
-                    Dubai Trip
+                <button type="button" class="prompt-art-btn" onclick="setPrompt('Plan a 5 days Dubai trip from Dhaka with flights, hotels and sightseeing.')">
+                    <span class="prompt-art" aria-hidden="true">
+                        <svg viewBox="0 0 36 36" fill="none">
+                            <circle cx="26" cy="10" r="5" fill="#DDA033" opacity="0.5"/>
+                            <path d="M4 28c6-5 12-5 18-1s8 2 10 1H4z" fill="#DDA033" opacity="0.35"/>
+                            <path d="M16 28V7l3 6v15M10 28V16h5v12M21 28V19h5v9" stroke="#F5ECE3" stroke-width="1.8" stroke-linejoin="round"/>
+                        </svg>
+                    </span>
+                    <span>Dubai Trip</span>
                 </button>
 
-                <button onclick="setPrompt('Plan a 7 days Thailand trip from Bangladesh with budget hotels and sightseeing.')">
-                    Thailand Trip
+                <button type="button" class="prompt-art-btn" onclick="setPrompt('Plan a 7 days Thailand trip from Bangladesh with budget hotels and sightseeing.')">
+                    <span class="prompt-art" aria-hidden="true">
+                        <svg viewBox="0 0 36 36" fill="none">
+                            <path d="M18 6l4 7h-8l4-7zM12 14h12l2 5H10l2-5zM9 19h18v9H9v-9z" fill="#DDA033" opacity="0.35" stroke="#F5ECE3" stroke-width="1.5" stroke-linejoin="round"/>
+                            <path d="M5 30c5-2 9-2 13 0s8 2 13 0" stroke="#DDA033" stroke-width="1.8" stroke-linecap="round"/>
+                        </svg>
+                    </span>
+                    <span>Thailand Trip</span>
                 </button>
 
-                <button onclick="setPrompt('Give me all country flight info.')">
-                    Global Flights
+                <button type="button" class="prompt-art-btn" onclick="setPrompt('Give me all country flight info.')">
+                    <span class="prompt-art" aria-hidden="true">
+                        <svg viewBox="0 0 36 36" fill="none">
+                            <circle cx="18" cy="18" r="10" stroke="#F5ECE3" stroke-width="1.5" opacity="0.65"/>
+                            <path d="M8 18h20M18 8a14 14 0 0 1 0 20M18 8a14 14 0 0 0 0 20" stroke="#F5ECE3" stroke-width="1.2" opacity="0.45"/>
+                            <path d="M9 24l18-12-4 7 5 2-12 3-2-6z" fill="#DDA033"/>
+                        </svg>
+                    </span>
+                    <span>Global Flights</span>
                 </button>
             </div>
 
@@ -86,23 +121,23 @@
 
             <div class="result-header">
                 <div>
-                    <h2>Your AI Travel Plan</h2>
+                    <h2>Your GO PLANNER Travel Plan</h2>
                     <p id="threadInfo">Thread ID: -</p>
                 </div>
 
                 <div class="result-actions">
-                    <button class="copy-btn" onclick="copyResult()">
+                    <button type="button" class="copy-btn" onclick="copyResult()">
                         Copy
                     </button>
 
-                    <button class="download-btn" onclick="downloadPDF()">
+                    <button type="button" class="download-btn" onclick="downloadPDF()">
                         Download PDF
                     </button>
                 </div>
             </div>
 
             <div id="pdfContent" class="pdf-content">
-                <h1 class="pdf-title">AI Travel Plan</h1>
+                <h1 class="pdf-title">GO PLANNER — AI Travel Plan</h1>
                 <div id="resultBox" class="result-box"></div>
             </div>
 
@@ -113,7 +148,7 @@
     </main>
 
     <footer>
-        Built with FastAPI, LangGraph, Groq, PostgreSQL, Tavily and AviationStack
+        GO PLANNER · Built with FastAPI, LangGraph, Groq, PostgreSQL, Tavily and AviationStack
     </footer>
 
     <!-- Markdown Renderer -->
@@ -123,7 +158,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 
     <!-- Your Custom JS -->
-    <script src="/static/script.js"></script>
+    <script src="/static/script.js?v=7"></script>
 
 </body>
 </html>
